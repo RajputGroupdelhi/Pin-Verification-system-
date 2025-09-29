@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Study Support Organisation Limited PIN</title>
+  <style>
+    body {
+      margin:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      font-family:'Poppins',sans-serif;
+      background:url("asset/bg.jpg") center/cover no-repeat fixed;
+      color:#fff;
+    }
+
+    .card {
+      background:rgba(0,0,0,0.7);
+      padding:20px;
+      border-radius:15px;
+      text-align:center;
+      width:320px;
+    }
+
+    .logo {width:80px;margin-bottom:10px;}
+    h1 {color:#00ffd5;margin:10px 0;}
+    .desc {color:#ccc;font-size:14px;}
+
+    #pinDisplay {
+      font-size:26px;
+      letter-spacing:6px;
+      margin:15px 0;
+      font-weight:600;
+    }
+
+    .keypad {margin-top:15px;}
+    .row {display:flex;justify-content:center;gap:12px;margin-bottom:10px;}
+    .row img {width:60px;height:60px;cursor:pointer;transition:transform 0.2s;}
+    .row img:hover {transform:scale(1.1);}
+
+    .terms {margin:15px 0;font-size:14px;}
+    .terms a {color:#00ffd5;text-decoration:underline;}
+
+    #message {margin-top:15px;font-weight:bold;}
+    #message.ok {color:#00ff99;}
+    #message.err {color:#ff4c4c;}
+
+    footer {
+      margin-top:25px;
+      text-align:center;
+      font-size:14px;
+      color:#00ffd5;
+    }
+    footer .tagline {color:#ffcb3b;font-weight:600;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="asset/logo of group/logo.png" alt="Logo">
+    <h1>Secure Group Access</h1>
+    <p class="desc">Enter 6-digit PIN using keypad</p>
+
+    <div id="pinDisplay">******</div>
+
+    <div class="keypad">
+      <div class="row">
+        <img src="asset/mobile-keypad-1.png" data-num="1">
+        <img src="asset/mobile-keypad-2.png" data-num="2">
+        <img src="asset/mobile-keypad-3.png" data-num="3">
+      </div>
+      <div class="row">
+        <img src="asset/mobile-keypad-4.png" data-num="4">
+        <img src="asset/mobile-keypad-5.png" data-num="5">
+        <img src="asset/mobile-keypad-6.png" data-num="6">
+      </div>
+      <div class="row">
+        <img src="asset/mobile-keypad-7.png" data-num="7">
+        <img src="asset/mobile-keypad-8.png" data-num="8">
+        <img src="asset/mobile-keypad-9.png" data-num="9">
+      </div>
+      <div class="row">
+        <img src="asset/mobile-keypad-delete.png" data-action="del">
+        <img src="asset/mobile-keypad-0.png" data-num="0">
+        <img src="asset/mobile-keypad-enter.png" data-action="ok">
+      </div>
+    </div>
+
+    <div class="terms">
+      <input type="checkbox" id="acceptTerms">
+      <label for="acceptTerms">I accept <a href="terms.html" target="_blank">Terms & Conditions</a></label>
+    </div>
+
+    <div id="message"></div>
+  </div>
+
+  <footer>
+    <p>2025, Rajput IT Solutions limited © Study Support Organisation®</p>
+    <p class="tagline">Study Support Organisation®</p>
+  </footer>
+
+  <script>
+    const VALID_PINS = {
+      "954082":"Member",
+      "123456":"Admin",
+      "654321":"Guest"
+    };
+    const WA_LINK="https://chat.whatsapp.com/DGEmO6KMHFhGEOXD1WMrEb";
+
+    const pinDisplay=document.getElementById('pinDisplay');
+    const keypad=document.querySelector('.keypad');
+    const message=document.getElementById('message');
+    const acceptTerms=document.getElementById('acceptTerms');
+
+    let pin="";
+
+    function updateDisplay(){
+      pinDisplay.textContent = pin.padEnd(6,"_");
+    }
+
+    function showMessage(txt,type){
+      message.textContent=txt;
+      message.className=type?"ok":"err";
+    }
+
+    function handleSubmit(){
+      if(!acceptTerms.checked){
+        showMessage("Please accept Terms first!",false);
+        return;
+      }
+      if(pin.length!==6){
+        showMessage("Enter full 6-digit PIN",false);
+        return;
+      }
+      if(VALID_PINS[pin]){
+    alert("Welcome to our group")
+        showMessage("Loading… Redirecting…",true);
+        setTimeout(()=>{window.open(WA_LINK,"_blank");},1500);
+      }else{
+        showMessage("Invalid PIN!",false);
+        pin="";
+        updateDisplay();
+      }
+    }
+
+    keypad.addEventListener('click',e=>{
+      const btn=e.target;
+      if(btn.dataset.num){
+        if(pin.length<6){
+          pin+=btn.dataset.num;
+          updateDisplay();
+        }
+      }else if(btn.dataset.action==="del"){
+        pin=pin.slice(0,-1);
+        updateDisplay();
+      }else if(btn.dataset.action==="ok"){
+        handleSubmit();
+      }
+    });
+
+    updateDisplay();
+  </script>
+</body>
+</html>
